@@ -139,7 +139,9 @@ export class Gemma4ChatWrapper extends ChatWrapper {
                 LlamaText(new SpecialToken("EOT")),
                 LlamaText(new SpecialTokensText("<turn|>")),
                 LlamaText(new SpecialTokensText("<turn|>\n")),
-                LlamaText("<|return|>")
+                LlamaText("<|return|>"),
+                // guard against upstream Gemma 4 token-spam bug (ggml-org/llama.cpp#21321)
+                LlamaText(new SpecialTokensText("<unused24>"))
             ]
         };
     }
